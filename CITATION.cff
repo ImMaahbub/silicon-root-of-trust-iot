@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Silicon Root of Trust: An Agentic AI-Driven Autonomous Cyber Defense Framework for Hardware-Attested Security, Threat Detection, and Self-Healing Resilience in Semiconductor-Based IoT Ecosystems"
+authors:
+  - family-names: "Alam"
+    given-names: "Md Mahbubul"
+    orcid: "https://orcid.org/0009-0008-8549-7496"
+date-released: 2026-12-10

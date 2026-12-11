@@ -1,0 +1,259 @@
+{
+  "paper": "Silicon Root of Trust: An Agentic AI-Driven Autonomous Cyber Defense Framework for Hardware-Attested Security, Threat Detection, and Self-Healing Resilience in Semiconductor-Based IoT Ecosystems",
+  "author": "MM Alam",
+  "seed": 42,
+  "dataset_status": "SYNTHETIC SIMULATION DATA - not real traffic (see research/dataset_note.md)",
+  "dataset": {
+    "n_samples": 24000,
+    "n_features": 20,
+    "class_balance": {
+      "benign": 12000,
+      "malware_c2": 2400,
+      "firmware_tampering": 2400,
+      "ddos": 2400,
+      "rogue_device": 2400,
+      "port_scan": 2400
+    },
+    "train_test_split": "70/30 stratified, seed 42"
+  },
+  "puf_authentication": {
+    "response_bits": 128,
+    "threshold_bits": 19,
+    "nominal_25C": {
+      "FAR": 0.0,
+      "FRR": 0.0,
+      "reliability_pct": 100.0
+    },
+    "extreme_105C": {
+      "FAR": 0.0,
+      "FRR": 0.1055,
+      "reliability_pct": 89.45
+    },
+    "authentication_latency_ms_per_verification": 0.0153
+  },
+  "detection": {
+    "Random Forest": {
+      "accuracy": 0.9387,
+      "precision": 0.9841,
+      "recall": 0.8919,
+      "f1": 0.9357,
+      "roc_auc": 0.9495,
+      "pr_auc": 0.9675,
+      "fpr": 0.0144,
+      "tn": 3548,
+      "fp": 52,
+      "fn": 389,
+      "tp": 3211,
+      "train_time_s": 18.498,
+      "inference_latency_ms_per_sample": 0.0251,
+      "model_size_kb": 31523.0
+    },
+    "MLP (sklearn, 64-32)": {
+      "accuracy": 0.8985,
+      "precision": 0.9026,
+      "recall": 0.8933,
+      "f1": 0.8979,
+      "roc_auc": 0.9392,
+      "pr_auc": 0.9616,
+      "fpr": 0.0964,
+      "tn": 3253,
+      "fp": 347,
+      "fn": 384,
+      "tp": 3216,
+      "train_time_s": 15.418,
+      "inference_latency_ms_per_sample": 0.0007,
+      "model_size_kb": 122.3
+    },
+    "Logistic Regression": {
+      "accuracy": 0.9193,
+      "precision": 0.962,
+      "recall": 0.8731,
+      "f1": 0.9154,
+      "roc_auc": 0.9473,
+      "pr_auc": 0.9648,
+      "fpr": 0.0344,
+      "tn": 3476,
+      "fp": 124,
+      "fn": 457,
+      "tp": 3143,
+      "train_time_s": 0.228,
+      "inference_latency_ms_per_sample": 0.0004,
+      "model_size_kb": 2.1
+    },
+    "Rule-based signature": {
+      "accuracy": 0.5681,
+      "precision": 1.0,
+      "recall": 0.1361,
+      "f1": 0.2396,
+      "roc_auc": 0.7735,
+      "pr_auc": 0.7661,
+      "fpr": 0.0,
+      "tn": 3600,
+      "fp": 0,
+      "fn": 3110,
+      "tp": 490,
+      "train_time_s": 0.0,
+      "inference_latency_ms_per_sample": 0.0,
+      "model_size_kb": 0.0
+    }
+  },
+  "detection_confusion_matrix_random_forest": {
+    "tn": 3548,
+    "fp": 52,
+    "fn": 389,
+    "tp": 3211
+  },
+  "per_attack_detection_random_forest": [
+    {
+      "attack": "ddos",
+      "n_test": 734,
+      "detection_rate_recall": 0.896457765667575
+    },
+    {
+      "attack": "port_scan",
+      "n_test": 815,
+      "detection_rate_recall": 0.9177914110429448
+    },
+    {
+      "attack": "malware_c2",
+      "n_test": 646,
+      "detection_rate_recall": 0.8606811145510835
+    },
+    {
+      "attack": "firmware_tampering",
+      "n_test": 691,
+      "detection_rate_recall": 0.8784370477568741
+    },
+    {
+      "attack": "rogue_device",
+      "n_test": 714,
+      "detection_rate_recall": 0.8991596638655462
+    }
+  ],
+  "response_policies": {
+    "Full system (agent + PUF attestation + self-healing)": {
+      "response_time_s": 8.8393,
+      "compromised_devices": 1.19,
+      "isolated_devices": 1.1533,
+      "final_compromised": 0.0633,
+      "isolation_effectiveness_pct": 96.6667,
+      "recovery_time_min": 1.9897,
+      "services_restored_pct": 98.4601,
+      "messages_per_incident": 30.2267,
+      "bytes_per_incident": 15476.0533,
+      "n_incidents": 300.0,
+      "n_devices": 200.0
+    },
+    "Manual response": {
+      "response_time_s": 2973.4643,
+      "compromised_devices": 55.9967,
+      "isolated_devices": 39.32,
+      "final_compromised": 20.8533,
+      "isolation_effectiveness_pct": 70.2503,
+      "recovery_time_min": 512.9956,
+      "services_restored_pct": 88.2657,
+      "messages_per_incident": 504.5733,
+      "bytes_per_incident": 258341.5467,
+      "n_incidents": 300.0,
+      "n_devices": 200.0
+    },
+    "Rule-based SOAR (no attestation)": {
+      "response_time_s": 55.9139,
+      "compromised_devices": 2.06,
+      "isolated_devices": 1.7433,
+      "final_compromised": 0.6267,
+      "isolation_effectiveness_pct": 84.8056,
+      "recovery_time_min": 10.2379,
+      "services_restored_pct": 98.1245,
+      "messages_per_incident": 47.89,
+      "bytes_per_incident": 24519.68,
+      "n_incidents": 300.0,
+      "n_devices": 200.0
+    },
+    "Detection only (no response)": {
+      "response_time_s": 3606.5777,
+      "compromised_devices": 72.36,
+      "isolated_devices": 0.0,
+      "final_compromised": 72.36,
+      "isolation_effectiveness_pct": 0.0,
+      "recovery_time_min": 4365.9282,
+      "services_restored_pct": 54.247,
+      "messages_per_incident": 442.71,
+      "bytes_per_incident": 226667.52,
+      "n_incidents": 300.0,
+      "n_devices": 200.0
+    }
+  },
+  "ablation": [
+    {
+      "variant": "Full system",
+      "detection_f1": 0.9357,
+      "detection_roc_auc": 0.9495,
+      "response_time_s": 9.1382,
+      "isolation_effectiveness_pct": 97.0556,
+      "recovery_time_min": 2.0148,
+      "services_restored_pct": 98.4572
+    },
+    {
+      "variant": "No PUF attestation",
+      "detection_f1": 0.8072,
+      "detection_roc_auc": 0.8744,
+      "response_time_s": 9.3828,
+      "isolation_effectiveness_pct": 82.1111,
+      "recovery_time_min": 3.4936,
+      "services_restored_pct": 98.2418
+    },
+    {
+      "variant": "No agent (rule-based SOAR)",
+      "detection_f1": 0.9357,
+      "detection_roc_auc": 0.9495,
+      "response_time_s": 57.9505,
+      "isolation_effectiveness_pct": 87.4083,
+      "recovery_time_min": 10.2465,
+      "services_restored_pct": 98.1521
+    },
+    {
+      "variant": "No self-healing",
+      "detection_f1": 0.9357,
+      "detection_roc_auc": 0.9495,
+      "response_time_s": 9.653,
+      "isolation_effectiveness_pct": 96.5556,
+      "recovery_time_min": 18.0678,
+      "services_restored_pct": 98.4908
+    }
+  ],
+  "ablation_no_puf_detection": {
+    "accuracy": 0.8235,
+    "precision": 0.8891,
+    "recall": 0.7392,
+    "f1": 0.8072,
+    "roc_auc": 0.8744,
+    "pr_auc": 0.9098,
+    "fpr": 0.0922,
+    "tn": 3268.0,
+    "fp": 332.0,
+    "fn": 939.0,
+    "tp": 2661.0
+  },
+  "overhead": {
+    "agent_messages_per_incident_full_system": 30.2267,
+    "agent_bytes_per_incident_full_system": 15476.0533,
+    "rf_inference_latency_ms_per_flow": 0.0251,
+    "rf_model_size_kb": 31523.0,
+    "rf_train_time_s": 18.498,
+    "mlp_inference_latency_ms_per_flow": 0.0007,
+    "mlp_model_size_kb": 122.3
+  },
+  "figures": [
+    "roc_curve.png",
+    "pr_curve.png",
+    "confusion_matrix.png",
+    "per_attack_detection.png",
+    "far_frr_vs_noise.png",
+    "puf_reliability_vs_temperature.png",
+    "response_recovery_comparison.png",
+    "ablation_comparison.png",
+    "overhead_chart.png",
+    "feature_importance.png"
+  ]
+}
